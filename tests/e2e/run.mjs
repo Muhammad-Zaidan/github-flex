@@ -85,6 +85,17 @@ try {
   const sz = pngSize(fs.readFileSync(png));
   ok(sz.w === 1000 && sz.h === 700, `PNG export is exactly 1000×700 (got ${sz.w}×${sz.h})`);
 
+  // 4b. JPG at 2x scale
+  await page.selectOption('[data-testid=img-format]', 'jpg');
+  await page.selectOption('[data-testid=img-scale]', '2');
+  const [dlj] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=dl-hero]')]);
+  const jpg = await save(dlj, 'hero2x.jpg');
+  const head = fs.readFileSync(jpg).subarray(0, 2);
+  const jinfo = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'json', jpg]).toString()).streams[0];
+  ok(head[0] === 0xff && head[1] === 0xd8 && jinfo.width === 2000 && jinfo.height === 1400, `JPG export at 2× is a real JPEG 2000×1400 (got ${jinfo.width}×${jinfo.height})`);
+  await page.selectOption('[data-testid=img-format]', 'png');
+  await page.selectOption('[data-testid=img-scale]', '1');
+
   // 5. ZIP of every style
   const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('[data-testid=download-all]')]);
   const zipPath = await save(dl2, 'all.zip');
@@ -93,7 +104,7 @@ try {
 
   // 6. language switch
   await page.click('[data-testid=lang-id]');
-  ok(/Unduh/.test(await page.textContent('[data-testid=dl-hero]')), 'UI switches to Indonesian');
+  ok(/Unduh/.test(await page.textContent('[data-testid=download-all]')), 'UI switches to Indonesian');
   await page.click('[data-testid=lang-en]');
 
   // 7. video: every template previews and exports a valid file
@@ -123,6 +134,12 @@ try {
     ok(Math.abs(parseFloat(info.format.duration) - 5) < 0.3, `${id}: duration ≈ 5s (${(+info.format.duration).toFixed(2)})`);
     ok(+s.nb_read_frames >= 118 && +s.nb_read_frames <= 122, `${id}: ~120 frames (${s.nb_read_frames})`);
   }
+  // 7b. save current video frame
+  const [dlf] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=save-frame]')]);
+  const fpng = await save(dlf, 'frame.png');
+  const fs_ = pngSize(fs.readFileSync(fpng));
+  ok(fs_.w === 540 && fs_.h === 540, 'save-frame exports a full-size PNG');
+
   // 8. zoom focus picker moves the nearest point and persists
   await page.click('[data-testid=tpl-zoom]');
   const pick = page.locator('.zoompick');

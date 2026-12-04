@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { downloadBlob, slug } from '../core/assets';
+import { canvasToBlob } from '../core/render';
 import { drawBackground } from '../core/draw';
 import { browserAspect, drawBrowser } from '../core/devices';
 import { makeRc, previewSize, sizedCanvas, type Scene } from '../core/render';
@@ -97,6 +98,24 @@ export function VideoStudio({ scene, settings, fontsReady }: Props) {
     return () => cancelAnimationFrame(raf);
   }, [playing, duration]);
 
+  // Space toggles playback (unless typing in a field).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.code !== 'Space' || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName)) return;
+      e.preventDefault();
+      setPlaying((p) => !p);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  async function saveFrame() {
+    const c = sizedCanvas(size.w, size.h);
+    renderFrame(tpl, makeRc(c, scene, timeRef.current, duration));
+    downloadBlob(await canvasToBlob(c), `${slug(scene.content.brand)}-${tpl.id}-frame.png`);
+  }
+
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
   const sceneKey = useMemo(
@@ -178,6 +197,9 @@ export function VideoStudio({ scene, settings, fontsReady }: Props) {
             </>
           )}
         </div>
+        <button type="button" className="btn ghost small saveframe" data-testid="save-frame" onClick={() => void saveFrame()}>
+          🖼 {t('video.saveFrame')}
+        </button>
         {big && <small>{t('video.large')}</small>}
         {!supportsWebCodecs() && <small className="err">{t('video.fallback')}</small>}
         {error && <small className="err" data-testid="export-error">{t('video.error')}: {error}</small>}

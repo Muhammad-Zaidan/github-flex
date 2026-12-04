@@ -9,12 +9,13 @@ Turn plain website screenshots into polished **mockup images** and **showcase vi
 - One theme → **7 different styles** at once: hero browser, laptop + phone, stacked windows, perspective tilt, phone trio, spotlight bleed, frosted card
 - 6 themes (Aurora, Sunset, Mint, Mono, Paper, Ocean) + custom accent / background / text colors, shuffle the background
 - **Any output size** — presets (1:1, 4:5, 9:16, 16:9, link preview, banner) or custom width × height; layouts adapt to portrait, square and landscape
-- Download a single PNG at full resolution, or all styles as a ZIP
+- Download a single image (PNG, JPG or WebP; 1× or 2× for retina) or all styles as a ZIP; copy any style to the clipboard
 
 **Video (5 templates, not AI)**
 - Scroll showcase · Zoom & pan · Device parade · Kinetic type · Floating cards
 - Edit headline, subtitle, button text, URL, brand name, logo, screenshots and colors
 - Animated intro, main scene and a logo/CTA outro; 5–20 s, 24/30/60 fps, any size up to 3840 px
+- Zoom template: click the window preview to choose the two focus points; save any frame as a PNG (handy for thumbnails); Space plays/pauses
 - Rendered frame by frame (deterministic) with WebCodecs → **MP4 (H.264)** or WebM; falls back to real-time recording on browsers without WebCodecs
 
 UI languages: English and Bahasa Indonesia.

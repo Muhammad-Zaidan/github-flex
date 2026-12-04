@@ -88,3 +88,10 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px
 }
 
 .zoompick { width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: crosshair; display: block; }
+
+.exportopts { display: flex; gap: 10px; }
+.exportopts label { display: flex; align-items: center; gap: 6px; }
+.exportopts select { width: auto; padding: 6px 8px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 13px; z-index: 20; margin: 0; }
+.saveframe { align-self: flex-start; }
+figcaption .small + .small { margin-left: -2px; }

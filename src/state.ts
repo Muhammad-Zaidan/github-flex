@@ -28,6 +28,8 @@ export interface Settings {
   templateId: string;
   format: 'auto' | 'mp4' | 'webm';
   zoomPoints: ZoomPoint[];
+  imageFormat: 'png' | 'jpg' | 'webp';
+  scale: 1 | 2;
 }
 
 export const DEFAULTS: Settings = {
@@ -48,7 +50,12 @@ export const DEFAULTS: Settings = {
   templateId: 'scroll',
   format: 'auto',
   zoomPoints: [{ x: 0.3, y: 0.3 }, { x: 0.7, y: 0.6 }],
+  imageFormat: 'png',
+  scale: 1,
 };
+
+/** Browsers refuse canvases much beyond this; clamp so exports never silently fail. */
+export const MAX_EXPORT_SIDE = 8192;
 
 const KEY = 'mockup-studio:settings:v1';
 

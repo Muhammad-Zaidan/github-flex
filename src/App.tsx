@@ -142,7 +142,7 @@ export default function App() {
             {!ready ? (
               <p className="hint">{t('common.loading')}</p>
             ) : tab === 'mockup' ? (
-              <StaticGallery scene={scene} size={settings.staticSize} fontsReady={fontsReady} />
+              <StaticGallery scene={scene} size={settings.staticSize} fontsReady={fontsReady} settings={settings} onSettings={patch} />
             ) : (
               <VideoStudio scene={scene} settings={settings} onSettings={patch} fontsReady={fontsReady} />
             )}
