@@ -27,7 +27,8 @@ export function StaticGallery({ scene, size, fontsReady, settings, onSettings }:
   const k = Math.min(settings.scale, MAX_EXPORT_SIDE / Math.max(size.w, size.h));
   const outW = Math.round(size.w * k);
   const outH = Math.round(size.h * k);
-  const fileName = (id: string) => `${slug(scene.content.brand)}-${id}-${outW}x${outH}.${fmt}`;
+  const extOf = (b: Blob) => (b.type === 'image/jpeg' ? 'jpg' : b.type === 'image/webp' ? 'webp' : 'png');
+  const fileName = (id: string, b: Blob) => `${slug(scene.content.brand)}-${id}-${outW}x${outH}.${extOf(b)}`;
   const [copied, setCopied] = useState<string>('');
 
   async function renderFull(i: number, type: string = MIME[fmt]) {
@@ -50,7 +51,8 @@ export function StaticGallery({ scene, size, fontsReady, settings, onSettings }:
   async function downloadOne(i: number) {
     setBusy(true);
     try {
-      downloadBlob(await renderFull(i), fileName(STATIC_LAYOUTS[i].id));
+      const blob = await renderFull(i);
+      downloadBlob(blob, fileName(STATIC_LAYOUTS[i].id, blob));
     } finally { setBusy(false); }
   }
 
@@ -60,7 +62,7 @@ export function StaticGallery({ scene, size, fontsReady, settings, onSettings }:
       const files: Record<string, Uint8Array> = {};
       for (let i = 0; i < STATIC_LAYOUTS.length; i++) {
         const blob = await renderFull(i);
-        files[fileName(STATIC_LAYOUTS[i].id)] = new Uint8Array(await blob.arrayBuffer());
+        files[fileName(STATIC_LAYOUTS[i].id, blob)] = new Uint8Array(await blob.arrayBuffer());
         await new Promise((r) => setTimeout(r, 0));
       }
       const zip = zipSync(files, { level: 0 });
