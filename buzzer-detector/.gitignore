@@ -1,0 +1,5 @@
+data/
+data_baru/
+*.joblib
+hasil.csv
+__pycache__/
