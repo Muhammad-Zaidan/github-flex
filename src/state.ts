@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Content } from './core/types';
+import type { Content, ZoomPoint } from './core/types';
 import type { PaletteOverrides } from './core/themes';
 
 export interface Size { w: number; h: number }
@@ -27,6 +27,7 @@ export interface Settings {
   fps: number;
   templateId: string;
   format: 'auto' | 'mp4' | 'webm';
+  zoomPoints: ZoomPoint[];
 }
 
 export const DEFAULTS: Settings = {
@@ -46,6 +47,7 @@ export const DEFAULTS: Settings = {
   fps: 30,
   templateId: 'scroll',
   format: 'auto',
+  zoomPoints: [{ x: 0.3, y: 0.3 }, { x: 0.7, y: 0.6 }],
 };
 
 const KEY = 'mockup-studio:settings:v1';

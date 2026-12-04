@@ -1,10 +1,10 @@
 import { drawBrand, drawBackground, drawGlow, drawPill, layoutText, rr, drawScreen, withTransform } from '../core/draw';
-import { drawBrowser, drawLaptop, drawPhone, laptopHeight, phoneShot, phoneWidth } from '../core/devices';
+import { browserAspect, drawBrowser, drawLaptop, drawPhone, laptopHeight, phoneShot, phoneWidth } from '../core/devices';
 import type { RenderCtx, VideoTemplate } from '../core/types';
 import { alpha, clamp, ease, lerp, mix, prog, readableOn } from '../core/util';
 import { fit, regions, type Regions } from '../layouts/common';
 
-const BROWSER_ASPECT = 1.45;
+const ba = (rc: RenderCtx) => browserAspect(rc.assets.shots[0]);
 /** Seconds reserved at the end for the logo / call-to-action outro. */
 const OUTRO = 1.9;
 const mainEnd = (rc: RenderCtx) => rc.dur - OUTRO;
@@ -124,8 +124,8 @@ const zoom: VideoTemplate = {
     const { ctx, W, H, t, palette: p, assets } = rc;
     drawBackground(rc, 11);
     const r = regions(rc);
-    const s = fit(BROWSER_ASPECT, 1, r.art.w * 0.98, r.art.h * 0.98);
-    const w = BROWSER_ASPECT * s;
+    const s = fit(ba(rc), 1, r.art.w * 0.98, r.art.h * 0.98);
+    const w = ba(rc) * s;
     const h = s;
     const x = r.art.x + (r.art.w - w) / 2;
     const y = r.art.y + (r.art.h - h) / 2;
@@ -134,14 +134,15 @@ const zoom: VideoTemplate = {
     const at = (f: number) => 1.7 + span * f;
     // focus points are relative to the browser rect
     const pt = (rx: number, ry: number) => ({ fx: x + w * rx, fy: y + h * ry });
+    const [a, b] = [rc.zoomPoints[0] ?? { x: 0.3, y: 0.3 }, rc.zoomPoints[1] ?? { x: 0.7, y: 0.6 }];
     const keys: Key[] = [
       { t: 0, z: 1, ...pt(0.5, 0.5) },
       { t: 1.5, z: 1, ...pt(0.5, 0.5) },
-      { t: at(0.22), z: 2.1, ...pt(0.3, 0.3) },
-      { t: at(0.36), z: 2.1, ...pt(0.3, 0.3) },
-      { t: at(0.58), z: 2.0, ...pt(0.7, 0.6) },
-      { t: at(0.72), z: 2.0, ...pt(0.7, 0.6) },
-      { t: at(0.92), z: 1, ...pt(0.5, 0.5) },
+      { t: at(0.22), z: 2.1, ...pt(a.x, a.y) },
+      { t: at(0.4), z: 2.1, ...pt(a.x, a.y) },
+      { t: at(0.62), z: 2.0, ...pt(b.x, b.y) },
+      { t: at(0.76), z: 2.0, ...pt(b.x, b.y) },
+      { t: at(0.94), z: 1, ...pt(0.5, 0.5) },
       { t: 99, z: 1, ...pt(0.5, 0.5) },
     ];
     const cam = camera(keys, t);
@@ -152,7 +153,7 @@ const zoom: VideoTemplate = {
     ctx.translate(W / 2, H / 2);
     ctx.scale(cam.z, cam.z);
     ctx.translate(-cam.fx, -cam.fy);
-    drawBrowser(rc, x, y, w, h, assets.shots[0], { scroll: ease.inOut3(prog(t, at(0.2), span * 0.6)) * 0.55 });
+    drawBrowser(rc, x, y, w, h, assets.shots[0], { scroll: 0 });
     ctx.restore();
     textAt(rc, r, prog(t, 0.05, 1.2), 1 - prog(t, 0.9, 0.45));
     drawOutro(rc);
@@ -316,8 +317,8 @@ const float: VideoTemplate = {
     const { ctx, W, t, u, palette: p, assets } = rc;
     drawBackground(rc, 14);
     const r = regions(rc);
-    const w = Math.min(r.art.w * 0.74, r.art.h * BROWSER_ASPECT * 0.78);
-    const h = w / BROWSER_ASPECT;
+    const w = Math.min(r.art.w * 0.74, r.art.h * ba(rc) * 0.78);
+    const h = w / ba(rc);
     const cx = r.art.x + r.art.w / 2;
     const cy = r.art.y + r.art.h / 2;
     const drift = Math.sin(t * 0.6) * 14 * u;

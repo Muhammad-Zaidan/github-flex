@@ -1,5 +1,5 @@
 import { FONT_FAMILIES, resolvePalette, themeById, type PaletteOverrides } from './themes';
-import type { Assets, Content, RenderCtx } from './types';
+import type { Assets, Content, RenderCtx, ZoomPoint } from './types';
 
 export interface Scene {
   content: Content;
@@ -7,6 +7,7 @@ export interface Scene {
   overrides: PaletteOverrides;
   assets: Assets;
   seed: number;
+  zoomPoints: ZoomPoint[];
 }
 
 export function makeRc(canvas: HTMLCanvasElement, scene: Scene, t = 0, dur = 8): RenderCtx {
@@ -22,6 +23,7 @@ export function makeRc(canvas: HTMLCanvasElement, scene: Scene, t = 0, dur = 8):
     palette: resolvePalette(theme, scene.overrides),
     assets: scene.assets,
     seed: scene.seed,
+    zoomPoints: scene.zoomPoints,
     t, dur,
   };
 }

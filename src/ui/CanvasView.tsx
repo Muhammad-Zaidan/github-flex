@@ -7,11 +7,12 @@ interface Props {
   draw: (canvas: HTMLCanvasElement) => void;
   deps: unknown[];
   className?: string;
+  onClick?: (e: React.MouseEvent<HTMLCanvasElement>) => void;
   canvasRef?: (c: HTMLCanvasElement | null) => void;
 }
 
 /** Canvas that repaints (coalesced to one rAF) when its dependencies change. */
-export function CanvasView({ w, h, draw, deps, className, canvasRef }: Props) {
+export function CanvasView({ w, h, draw, deps, className, canvasRef, onClick }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
   drawRef.current = draw;
@@ -31,5 +32,5 @@ export function CanvasView({ w, h, draw, deps, className, canvasRef }: Props) {
     return () => cancelAnimationFrame(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, ...deps]);
-  return <canvas ref={ref} width={w} height={h} className={className} />;
+  return <canvas ref={ref} width={w} height={h} className={className} onClick={onClick} />;
 }

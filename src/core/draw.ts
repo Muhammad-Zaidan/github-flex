@@ -93,7 +93,9 @@ export function drawScreen(
   h: number,
   o: { scroll?: number; mode?: 'width' | 'cover'; bg?: string } = {},
 ) {
-  const mode = o.mode ?? 'width';
+  let mode = o.mode ?? 'width';
+  // A short/wide image would leave an empty strip under it: crop the sides to fill instead.
+  if (mode === 'width' && (img.height * w) / img.width < h) mode = 'cover';
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, w, h);

@@ -32,6 +32,8 @@ export interface Content {
   brand: string;
 }
 
+export interface ZoomPoint { x: number; y: number }
+
 export interface Assets {
   /** Desktop screenshots (1–3). Layouts cycle through them. */
   shots: Img[];
@@ -51,6 +53,8 @@ export interface RenderCtx {
   palette: Palette;
   assets: Assets;
   seed: number;
+  /** Zoom template focus points, normalised to the browser window (0..1). */
+  zoomPoints: ZoomPoint[];
   /** Video only: current time and total duration in seconds. */
   t: number;
   dur: number;

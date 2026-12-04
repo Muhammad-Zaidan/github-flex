@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { downloadBlob, slug } from '../core/assets';
+import { drawBackground } from '../core/draw';
+import { browserAspect, drawBrowser } from '../core/devices';
 import { makeRc, previewSize, sizedCanvas, type Scene } from '../core/render';
 import { even } from '../core/util';
 import { useT, type Key } from '../i18n';
@@ -16,7 +18,7 @@ interface Props {
   fontsReady: boolean;
 }
 
-export function VideoControls({ settings, onSettings }: Pick<Props, 'settings' | 'onSettings'>) {
+export function VideoControls({ settings, onSettings, scene }: Pick<Props, 'settings' | 'onSettings'> & { scene?: Scene }) {
   const { t } = useT();
   return (
     <Section title={t('video.template')}>
@@ -49,6 +51,9 @@ export function VideoControls({ settings, onSettings }: Pick<Props, 'settings' |
           </select>
         </div>
       </div>
+      {settings.templateId === 'zoom' && scene && (
+        <ZoomPicker scene={scene} points={settings.zoomPoints} onChange={(zoomPoints) => onSettings({ zoomPoints })} />
+      )}
       <div className="field">
         <label htmlFor="f-fmt">{t('video.format')}</label>
         <select id="f-fmt" value={settings.format} onChange={(e) => onSettings({ format: e.target.value as Settings['format'] })}>
@@ -133,7 +138,7 @@ export function VideoStudio({ scene, settings, fontsReady }: Props) {
         <p className="hint">{t('video.hint')}</p>
       </div>
       <div className="vwrap">
-        <div className="frame vframe" style={{ aspectRatio: `${size.w} / ${size.h}` }}>
+        <div className="frame vframe" style={{ aspectRatio: `${size.w} / ${size.h}`, width: `min(100%, calc(70vh * ${size.w / size.h}))` }}>
           <CanvasView
             w={pv.w}
             h={pv.h}
@@ -186,6 +191,64 @@ export function VideoStudio({ scene, settings, fontsReady }: Props) {
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+const PICK_W = 320;
+const PAD = 14;
+
+/** Click on the window preview to move the nearest of the two zoom focus points. */
+function ZoomPicker({ scene, points, onChange }: { scene: Scene; points: Settings['zoomPoints']; onChange: (p: Settings['zoomPoints']) => void }) {
+  const { t } = useT();
+  const ar = browserAspect(scene.assets.shots[0]);
+  const winW = PICK_W - PAD * 2;
+  const winH = winW / ar;
+  const H = Math.round(winH + PAD * 2);
+
+  function click(e: React.MouseEvent<HTMLCanvasElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * PICK_W;
+    const py = ((e.clientY - r.top) / r.height) * H;
+    const x = Math.min(1, Math.max(0, (px - PAD) / winW));
+    const y = Math.min(1, Math.max(0, (py - PAD) / winH));
+    const d = points.map((p) => Math.hypot(p.x - x, p.y - y));
+    const i = d[0] <= d[1] ? 0 : 1;
+    onChange(points.map((p, j) => (j === i ? { x, y } : p)));
+  }
+
+  return (
+    <div className="field">
+      <label>{t('video.zoomPoints')}</label>
+      <CanvasView
+        w={PICK_W}
+        h={H}
+        deps={[scene.assets, scene.themeId, scene.overrides, points]}
+        className="zoompick"
+        onClick={click}
+        draw={(c) => {
+          const rc = makeRc(c, scene);
+          drawBackground(rc, 0);
+          drawBrowser(rc, PAD, PAD, winW, winH, scene.assets.shots[0]);
+          const { ctx } = rc;
+          points.forEach((p, i) => {
+            const cx = PAD + p.x * winW;
+            const cy = PAD + p.y * winH;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+            ctx.fillStyle = rc.palette.accent;
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#fff';
+            ctx.stroke();
+            ctx.fillStyle = '#fff';
+            ctx.font = '700 13px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(i + 1), cx, cy + 1);
+          });
+        }}
+      />
     </div>
   );
 }

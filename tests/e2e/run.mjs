@@ -123,6 +123,17 @@ try {
     ok(Math.abs(parseFloat(info.format.duration) - 5) < 0.3, `${id}: duration ≈ 5s (${(+info.format.duration).toFixed(2)})`);
     ok(+s.nb_read_frames >= 118 && +s.nb_read_frames <= 122, `${id}: ~120 frames (${s.nb_read_frames})`);
   }
+  // 8. zoom focus picker moves the nearest point and persists
+  await page.click('[data-testid=tpl-zoom]');
+  const pick = page.locator('.zoompick');
+  await pick.waitFor();
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('mockup-studio:settings:v1')).zoomPoints);
+  const box = await pick.boundingBox();
+  await page.mouse.click(box.x + box.width * 0.85, box.y + box.height * 0.8);
+  await page.waitForTimeout(200);
+  const after = await page.evaluate(() => JSON.parse(localStorage.getItem('mockup-studio:settings:v1')).zoomPoints);
+  ok(JSON.stringify(before) !== JSON.stringify(after) && after[1].x > before[1].x, 'zoom picker moves the nearest focus point');
+
   ok(problems.length === 0, `no console errors${problems.length ? ': ' + problems.slice(0, 3).join(' | ') : ''}`);
 } catch (e) {
   failures++;

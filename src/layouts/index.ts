@@ -1,9 +1,10 @@
 import { drawBackground, drawGlow, rr, drawScreen, withTransform } from '../core/draw';
-import { drawBrowser, drawLaptop, drawPhone, laptopHeight, phoneShot, phoneWidth } from '../core/devices';
+import { browserAspect, drawBrowser, drawLaptop, drawPhone, laptopHeight, phoneShot, phoneWidth } from '../core/devices';
 import type { RenderCtx, StaticLayout } from '../core/types';
 import { drawTextRegion, fit, regions } from './common';
 
-const BROWSER_ASPECT = 1.45; // w / h
+/** Window aspect (w / h) adapted to the main screenshot. */
+const ba = (rc: RenderCtx) => browserAspect(rc.assets.shots[0]);
 
 const hero: StaticLayout = {
   id: 'hero', name: 'hero',
@@ -11,8 +12,8 @@ const hero: StaticLayout = {
     const { ctx, palette: p, assets } = rc;
     drawBackground(rc, 0);
     const r = regions(rc);
-    const s = fit(BROWSER_ASPECT, 1, r.art.w * 0.98, r.art.h * 0.98);
-    const w = BROWSER_ASPECT * s;
+    const s = fit(ba(rc), 1, r.art.w * 0.98, r.art.h * 0.98);
+    const w = ba(rc) * s;
     const h = s;
     const x = r.art.x + (r.art.w - w) / 2;
     const y = r.art.y + (r.art.h - h) / 2;
@@ -48,8 +49,8 @@ const stack: StaticLayout = {
     const { ctx, palette: p, assets } = rc;
     drawBackground(rc, 2);
     const r = regions(rc);
-    const w = Math.min(r.art.w * 0.74, r.art.h * BROWSER_ASPECT * 0.78);
-    const h = w / BROWSER_ASPECT;
+    const w = Math.min(r.art.w * 0.74, r.art.h * ba(rc) * 0.78);
+    const h = w / ba(rc);
     const cx = r.art.x + r.art.w / 2;
     const cy = r.art.y + r.art.h / 2;
     drawGlow(ctx, cx, cy, Math.max(r.art.w, r.art.h) * 0.6, p.accent, 0.3);
@@ -77,8 +78,8 @@ const tilt: StaticLayout = {
     const { ctx, W, H, palette: p, assets } = rc;
     drawBackground(rc, 3);
     const r = regions(rc);
-    const w = Math.max(r.art.w * 1.05, Math.min(W * 0.95, r.art.h * BROWSER_ASPECT));
-    const h = w / BROWSER_ASPECT;
+    const w = Math.max(r.art.w * 1.05, Math.min(W * 0.95, r.art.h * ba(rc)));
+    const h = w / ba(rc);
     const cx = r.art.x + r.art.w / 2 + (r.land ? W * 0.04 : 0);
     const cy = r.art.y + r.art.h / 2 + (r.land ? 0 : H * 0.03);
     drawGlow(ctx, cx, cy, w * 0.7, p.accent2, 0.35);
@@ -125,7 +126,7 @@ const bleed: StaticLayout = {
     const r = regions(rc);
     const land = r.land;
     const w = land ? W * 0.74 : W * 1.02;
-    const h = w / BROWSER_ASPECT;
+    const h = w / ba(rc);
     const x = land ? W * 0.38 : W * 0.14;
     const y = land ? H * 0.2 : H * 0.42;
     drawGlow(ctx, x + w * 0.4, y + h * 0.4, w * 0.7, p.accent, 0.4);
@@ -144,7 +145,8 @@ const card: StaticLayout = {
     drawBackground(rc, 6);
     const r = regions(rc);
     const shot = assets.shots[0];
-    const aspect = r.land ? 1.35 : 1.15;
+    const sa = shot.width / shot.height;
+    const aspect = sa >= 1.15 ? Math.min(sa, 2.2) : r.land ? 1.35 : 1.15;
     const s = fit(aspect, 1, r.art.w * 0.94, r.art.h * 0.94);
     const w = aspect * s;
     const h = s;

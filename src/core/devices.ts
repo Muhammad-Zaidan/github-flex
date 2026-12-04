@@ -1,6 +1,6 @@
 import { drawScreen, rr } from './draw';
 import type { Img, RenderCtx } from './types';
-import { alpha, mix } from './util';
+import { alpha, clamp, mix } from './util';
 
 function softShadow(rc: RenderCtx, x: number, y: number, w: number, h: number, r: number, strength = 0.5) {
   const { ctx, u } = rc;
@@ -171,4 +171,13 @@ export function phoneShot(rc: RenderCtx, i: number): { img: Img; mobile: boolean
   const { mobile, shots } = rc.assets;
   if (mobile.length) return { img: mobile[i % mobile.length], mobile: true };
   return { img: shots[i % shots.length], mobile: false };
+}
+
+/**
+ * Window width / height that suits a screenshot: typical 16:10 shots give ~1.45,
+ * wide shots get a wider window, tall page captures keep the default (they scroll).
+ */
+export function browserAspect(img: Img) {
+  const body = img.width / img.height;
+  return clamp(1 / (1 / body + 0.065), 1.45, 2.4);
 }

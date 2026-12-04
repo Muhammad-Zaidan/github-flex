@@ -69,8 +69,7 @@ figcaption { display: flex; align-items: center; justify-content: space-between;
 .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600; color: var(--muted); }
 .chip.on { background: var(--accent); border-color: transparent; color: #fff; }
 .vwrap { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
-.vframe { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); max-height: 70vh; }
-.vframe .preview { object-fit: contain; }
+.vframe { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
 .transport, .exportbar { display: flex; align-items: center; gap: 12px; }
 .transport input { flex: 1; accent-color: var(--accent); }
 .time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -83,5 +82,9 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; padding: 14px; }
   .side { position: static; max-height: none; overflow: visible; padding: 0; }
-  .top { padding: 12px 14px; }
+  .top { padding: 12px 14px; position: static; }
+  .main { order: -1; }
+  .vframe { width: 100% !important; max-height: none; }
 }
+
+.zoompick { width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: crosshair; display: block; }

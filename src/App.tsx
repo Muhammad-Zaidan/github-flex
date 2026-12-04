@@ -64,8 +64,8 @@ export default function App() {
     [shots, mobile, logo, hasReal],
   );
   const scene: Scene = useMemo(
-    () => ({ content: settings.content, themeId: settings.themeId, overrides: settings.overrides, assets, seed: settings.seed }),
-    [settings.content, settings.themeId, settings.overrides, settings.seed, assets],
+    () => ({ content: settings.content, themeId: settings.themeId, overrides: settings.overrides, assets, seed: settings.seed, zoomPoints: settings.zoomPoints }),
+    [settings.content, settings.themeId, settings.overrides, settings.seed, settings.zoomPoints, assets],
   );
   const ready = fontsReady && assets.shots.length > 0;
 
@@ -121,6 +121,7 @@ export default function App() {
                 onRemove={() => setLogo(null)}
               />
             </div>
+            {tab === 'video' && <VideoControls settings={settings} onSettings={patch} scene={ready ? scene : undefined} />}
             <TextPanel content={settings.content} onChange={(content) => patch({ content })} />
             <ThemePanel
               themeId={settings.themeId}
@@ -132,10 +133,7 @@ export default function App() {
             {tab === 'mockup' ? (
               <SizePanel size={settings.staticSize} onChange={(staticSize) => patch({ staticSize })} />
             ) : (
-              <>
-                <VideoControls settings={settings} onSettings={patch} />
-                <SizePanel size={settings.videoSize} max={3840} onChange={(videoSize) => patch({ videoSize })} />
-              </>
+              <SizePanel size={settings.videoSize} max={3840} onChange={(videoSize) => patch({ videoSize })} />
             )}
             <button type="button" className="btn ghost reset" onClick={() => patch({ content: DEFAULTS.content })}>↺ Reset text</button>
           </aside>
