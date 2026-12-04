@@ -151,6 +151,12 @@ try {
   const after = await page.evaluate(() => JSON.parse(localStorage.getItem('mockup-studio:settings:v1')).zoomPoints);
   ok(JSON.stringify(before) !== JSON.stringify(after) && after[1].x > before[1].x, 'zoom picker moves the nearest focus point');
 
+  // 9. uploads survive a reload (IndexedDB)
+  await page.waitForTimeout(1200); // persistence is debounced
+  await page.reload();
+  await page.waitForSelector('.thumb');
+  ok((await page.locator('.thumb').count()) >= 2 && (await page.locator('.badge').count()) === 0, 'uploaded screenshot + logo restored after reload');
+
   ok(problems.length === 0, `no console errors${problems.length ? ': ' + problems.slice(0, 3).join(' | ') : ''}`);
 } catch (e) {
   failures++;

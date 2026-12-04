@@ -1,7 +1,7 @@
 import { drawBrand, drawBackground, drawGlow, drawPill, layoutText, rr, drawScreen, withTransform } from '../core/draw';
-import { browserAspect, drawBrowser, drawLaptop, drawPhone, laptopHeight, phoneShot, phoneWidth } from '../core/devices';
+import { browserAspect, drawBrowser, drawLaptop, drawPhone, laptopHeight, phoneShot } from '../core/devices';
 import type { RenderCtx, VideoTemplate } from '../core/types';
-import { alpha, clamp, ease, lerp, mix, prog, readableOn } from '../core/util';
+import { alpha, clamp, ease, lerp, prog } from '../core/util';
 import { fit, regions, type Regions } from '../layouts/common';
 
 const ba = (rc: RenderCtx) => browserAspect(rc.assets.shots[0]);
@@ -84,7 +84,7 @@ const scroll: VideoTemplate = {
     const { ctx, t, H, palette: p, assets } = rc;
     drawBackground(rc, 10);
     const r = regions(rc);
-    const enter = ease.out3(prog(t, 0.25, 1.2));
+    const enter = ease.out3(prog(t, -0.1, 1.2));
     const end = mainEnd(rc);
     const sc = ease.inOut3(prog(t, 1.7, Math.max(1, end - 1.9)));
     const w = r.art.w * 0.96;
@@ -96,7 +96,7 @@ const scroll: VideoTemplate = {
     ctx.globalAlpha *= enter;
     drawBrowser(rc, x, y, w, h, assets.shots[0], { scroll: sc });
     ctx.restore();
-    textAt(rc, r, prog(t, 0.1, 1.3));
+    textAt(rc, r, prog(t, -0.25, 1.3));
     drawOutro(rc);
   },
 };
@@ -146,7 +146,7 @@ const zoom: VideoTemplate = {
       { t: 99, z: 1, ...pt(0.5, 0.5) },
     ];
     const cam = camera(keys, t);
-    const enter = ease.out3(prog(t, 0.1, 1.0));
+    const enter = ease.out3(prog(t, -0.2, 1.0));
     drawGlow(ctx, x + w / 2, y + h / 2, Math.max(w, h) * 0.8, p.accent2, 0.3);
     ctx.save();
     ctx.globalAlpha *= enter;
@@ -155,7 +155,7 @@ const zoom: VideoTemplate = {
     ctx.translate(-cam.fx, -cam.fy);
     drawBrowser(rc, x, y, w, h, assets.shots[0], { scroll: 0 });
     ctx.restore();
-    textAt(rc, r, prog(t, 0.05, 1.2), 1 - prog(t, 0.9, 0.45));
+    textAt(rc, r, prog(t, -0.25, 1.2), 1 - prog(t, 0.9, 0.45));
     drawOutro(rc);
   },
 };
@@ -174,7 +174,7 @@ const devices: VideoTemplate = {
     const gx = r.art.x + (r.art.w - L * 1.04) / 2;
     const gy = r.art.y + (r.art.h - (lh + ph * 0.1)) / 2;
     drawGlow(ctx, gx + L / 2, gy + lh / 2, L * 0.8, p.accent2, 0.3);
-    const lp = ease.out3(prog(t, 0.25, 1.3));
+    const lp = ease.out3(prog(t, -0.1, 1.3));
     const pp = ease.outBack(prog(t, 1.3, 0.9));
     const bob = (ph0: number) => Math.sin(t * 1.7 + ph0) * 7 * rc.u;
     const end = mainEnd(rc);
@@ -191,9 +191,8 @@ const devices: VideoTemplate = {
       scroll: ease.inOut3(prog(t, 2.2, Math.max(1, end - 2.4))),
     });
     ctx.restore();
-    textAt(rc, r, prog(t, 0.1, 1.3));
+    textAt(rc, r, prog(t, -0.25, 1.3));
     drawOutro(rc);
-    void phoneWidth;
   },
 };
 
@@ -212,7 +211,7 @@ const kinetic: VideoTemplate = {
     const total = (ch + gap) * Math.ceil(H / (ch + gap) + 2);
     const n = assets.shots.length;
     ctx.save();
-    ctx.globalAlpha *= 0.9 * ease.out3(prog(t, 0, 0.8));
+    ctx.globalAlpha *= 0.9 * ease.out3(prog(t, -0.3, 0.8));
     for (let c = 0; c < cols; c++) {
       const dir = c % 2 === 0 ? 1 : -1;
       const off = (t * 60 * u * dir + c * 140 * u) % total;
@@ -274,7 +273,7 @@ const kinetic: VideoTemplate = {
       const lw = ctx.measureText(line.join(' ')).width;
       let x = (W - lw) / 2;
       for (const wd of line) {
-        const k = ease.outBack(prog(t, 0.4 + idx * stagger, 0.55));
+        const k = ease.outBack(prog(t, 0.1 + idx * stagger, 0.55));
         const hl = idx % 3 === 1;
         ctx.save();
         ctx.globalAlpha *= clamp(k * 1.5);
@@ -339,7 +338,7 @@ const float: VideoTemplate = {
     ];
     const end = mainEnd(rc);
     for (const it of items) {
-      const k = ease.outBack(prog(t, it.at, 1.0));
+      const k = ease.outBack(prog(t, it.at - 0.3, 1.0));
       const open = ease.out3(prog(t, it.at + 0.3, 1.1));
       const bob = Math.sin(t * 1.5 + it.ph) * 9 * u;
       const rot = it.rot * open + Math.sin(t * 0.9 + it.ph) * 0.012;
@@ -354,7 +353,7 @@ const float: VideoTemplate = {
       );
       ctx.restore();
     }
-    textAt(rc, r, prog(t, 1.0, 1.3));
+    textAt(rc, r, prog(t, 0.4, 1.3));
     drawOutro(rc);
   },
 };
@@ -366,4 +365,3 @@ export function renderFrame(tpl: VideoTemplate, rc: RenderCtx) {
   tpl.draw(rc);
   rc.ctx.restore();
 }
-void mix; void readableOn;

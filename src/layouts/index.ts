@@ -121,7 +121,7 @@ const phones: StaticLayout = {
 const bleed: StaticLayout = {
   id: 'bleed', name: 'bleed',
   draw(rc) {
-    const { ctx, W, H, u, palette: p, assets } = rc;
+    const { ctx, W, H, palette: p, assets } = rc;
     drawBackground(rc, 5);
     const r = regions(rc);
     const land = r.land;
@@ -134,7 +134,6 @@ const bleed: StaticLayout = {
     // text overlaps the artwork, so always left-aligned at the top
     const left: typeof r = { ...r, align: 'left', text: { x: r.pad * 1.2, y: r.pad * 1.1, w: land ? W * 0.34 : W - r.pad * 2.4, h: land ? H - r.pad * 2 : H * 0.34 }, land };
     drawTextRegion(rc, left);
-    void u;
   },
 };
 

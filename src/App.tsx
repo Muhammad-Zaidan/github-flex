@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadImageFile } from './core/assets';
+import { loadBlobs, saveBlobs } from './core/store';
 import { ensureFonts, type Scene } from './core/render';
 import { sampleDesktop, sampleMobile } from './core/sample';
 import type { Img } from './core/types';
@@ -27,12 +28,33 @@ export default function App() {
   useEffect(() => { localStorage.setItem('mockup-studio:lang', lang); document.documentElement.lang = lang; }, [lang]);
 
   // Fonts first (canvas can't lazy-load them), then sample screenshots.
+  const [restored, setRestored] = useState(false);
   useEffect(() => {
-    void ensureFonts().then(() => {
-      setShots((prev) => (prev.length ? prev : samples()));
+    void (async () => {
+      await ensureFonts();
+      // Restore the previous session's uploads (kept in IndexedDB, never leaves the device).
+      const decode = (bs: Blob[]) => Promise.all(bs.map((b) => loadImageFile(b).catch(() => null))).then((l) => l.filter((x): x is Img => !!x));
+      const [s, m, l] = await Promise.all([loadBlobs('shots'), loadBlobs('mobile'), loadBlobs('logo')]);
+      const [ds, dm, dl] = await Promise.all([decode(s), decode(m), decode(l)]);
+      setShots(ds.length ? ds.map((img) => ({ img, sample: false })) : samples());
+      setMobile(dm);
+      setLogo(dl[0] ?? null);
+      setRestored(true);
       setFontsReady(true);
-    });
+    })();
   }, []);
+
+  // Persist uploads (debounced); skipped until restore finished so we never overwrite with empty state.
+  useEffect(() => {
+    if (!restored) return;
+    const id = setTimeout(() => {
+      const toBlobs = (imgs: Img[]) => Promise.all(imgs.map((c) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej()), 'image/png'))));
+      void toBlobs(shots.filter((s) => !s.sample).map((s) => s.img)).then((b) => saveBlobs('shots', b)).catch(() => undefined);
+      void toBlobs(mobile).then((b) => saveBlobs('mobile', b)).catch(() => undefined);
+      void toBlobs(logo ? [logo] : []).then((b) => saveBlobs('logo', b)).catch(() => undefined);
+    }, 600);
+    return () => clearTimeout(id);
+  }, [restored, shots, mobile, logo]);
 
   const addShots = useCallback((imgs: Img[]) => {
     setShots((prev) => [...prev.filter((s) => !s.sample), ...imgs.map((img) => ({ img, sample: false }))].slice(0, 3));

@@ -1,6 +1,6 @@
 import { drawScreen, rr } from './draw';
 import type { Img, RenderCtx } from './types';
-import { alpha, clamp, mix } from './util';
+import { clamp } from './util';
 
 function softShadow(rc: RenderCtx, x: number, y: number, w: number, h: number, r: number, strength = 0.5) {
   const { ctx, u } = rc;
@@ -21,7 +21,7 @@ export interface BrowserOpts {
 
 /** Browser window. (x, y, w, h) is the whole window including the title bar. */
 export function drawBrowser(rc: RenderCtx, x: number, y: number, w: number, h: number, shot: Img, o: BrowserOpts = {}) {
-  const { ctx, theme, palette: p, u } = rc;
+  const { ctx, theme, u } = rc;
   const dark = theme.dark;
   const bar = Math.min(w * 0.065, h * 0.13, 64 * u);
   const radius = Math.min(w, h) * 0.035;
@@ -68,7 +68,6 @@ export function drawBrowser(rc: RenderCtx, x: number, y: number, w: number, h: n
   rr(ctx, x, y, w, h, radius);
   ctx.stroke();
   ctx.restore();
-  void p;
 }
 
 /** Height of a laptop of width `w`. */
@@ -162,8 +161,6 @@ export function drawPhone(rc: RenderCtx, x: number, y: number, h: number, shot: 
   ctx.fillStyle = '#050507';
   rr(ctx, x + w / 2 - w * 0.17, y + b + h * 0.012, w * 0.34, h * 0.026, h * 0.013);
   ctx.fill();
-  void alpha;
-  void mix;
 }
 
 /** Pick the phone screenshot for index i: a dedicated mobile shot if any, else a crop of a desktop shot. */
