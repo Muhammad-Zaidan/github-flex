@@ -2,7 +2,7 @@
 
 **Your GitHub, worth flexing.** Enter any GitHub username and get a rank plus an aesthetic stats card that's ready to share. You can also put two developers head-to-head in Battle mode.
 
-**Live:** https://muhammad-zaidan.github.io/github-flex/
+**Live:** https://muhammad-zaidan.github.io/GithubFlex/
 
 ![GitHub Flex](public/og.png)
 

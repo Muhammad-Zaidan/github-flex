@@ -527,7 +527,7 @@ export default function App() {
         </details>
         <p>
           {t('footer')} ·{' '}
-          <a href="https://github.com/Muhammad-Zaidan/github-flex" target="_blank" rel="noreferrer">
+          <a href="https://github.com/Muhammad-Zaidan/GithubFlex" target="_blank" rel="noreferrer">
             {t('source')}
           </a>
         </p>
