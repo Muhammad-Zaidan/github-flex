@@ -55,4 +55,6 @@ Stack: React 18 + Vite 5, `html-to-image` for PNG export, self-hosted Inter and 
 
 ## Deploy
 
-Every push to `main` runs the tests, builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`). Pages has to be set to **Settings → Pages → Source: GitHub Actions**.
+Every push to `main` runs the tests, builds the site, publishes `dist/` to the `gh-pages` branch, and then checks that the live site is serving the new build (`.github/workflows/deploy.yml`). GitHub Pages serves the `gh-pages` branch.
+
+`.github/workflows/e2e-live.yml` runs a browser smoke test against real GitHub data, both weekly and on demand (Actions → Live E2E → Run workflow).
