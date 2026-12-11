@@ -46,7 +46,7 @@ const SoloCard = forwardRef(function SoloCard({ data, rank, format, theme, t }, 
       ref={ref}
       format={format}
       theme={theme}
-      kind="solo"
+      kind={contrib ? 'solo' : 'solo no-contrib'}
       footLeft={t('onGithubFor', { t: duration(user.createdAt, t) })}
     >
       <header className="card-head">

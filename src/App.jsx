@@ -155,8 +155,9 @@ export default function App() {
 
   const switchMode = (m) => {
     if (m === mode) return;
+    reqId.current++; // drop any lookup still in flight for the other mode
     setMode(m);
-    if (state.status !== 'loading') setState({ status: 'idle' });
+    setState({ status: 'idle' });
     history.replaceState(null, '', location.pathname);
   };
 

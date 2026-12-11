@@ -187,3 +187,13 @@ describe('compact', () => {
     [null, '—'],
   ])('%s → %s', (n, out) => expect(compact(n)).toBe(out));
 });
+
+describe('langColor', async () => {
+  const { langColor } = await import('../src/langColors.js');
+  it('keeps bright official colors', () => expect(langColor('JavaScript')).toBe('#f1e05a'));
+  it('lightens colors that would vanish on a dark card', () => {
+    expect(langColor('C')).not.toBe('#555555');
+    expect(langColor('Lua')).not.toBe('#000080');
+  });
+  it('has a fallback', () => expect(langColor('Brainfuck-2000')).toMatch(/^#[0-9a-f]{6}$/i));
+});

@@ -273,6 +273,7 @@ a { color: inherit; }
 .theme-mono { --c1: #e4e4e7; --c2: #71717a; --c-bg: #09090b; }
 
 .col { display: contents; }
+.card-story.no-contrib { gap: 28px; }
 .card-wide .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card-wide .card-head, .card-wide .card-foot { grid-column: 1 / -1; }
 
