@@ -358,7 +358,7 @@ a { color: inherit; }
   letter-spacing: 0.06em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .card-post .stat-label { letter-spacing: 0.04em; font-size: 10px; }
-.card-wide .stat-label { font-size: 9.5px; }
+.card-wide .stat-label { font-size: 9.5px; letter-spacing: 0.035em; }
 
 .block {
   background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
