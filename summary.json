@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "kind": "solo",
+      "u": "torvalds",
+      "format": "story",
+      "rank": "S+",
+      "score": "93/100",
+      "title": "Crowd Favorite",
+      "hero": "3,901",
+      "stats": [
+        "270k STARS",
+        "335k FOLLOWERS",
+        "13 REPOS",
+        "68k FORKS",
+        "104d LONGEST STREAK",
+        "54d CURRENT STREAK"
+      ],
+      "heatmapCells": 370,
+      "litCells": 361,
+      "langs": [
+        "C 86%",
+        "OpenSCAD 14%"
+      ],
+      "repos": [
+        "linux",
+        "AudioNoise",
+        "GuitarPedal"
+      ],
+      "verdict": null,
+      "rows": [],
+      "notes": [],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1080,
+        "h": 1920,
+        "bytes": 488693
+      }
+    },
+    {
+      "kind": "solo",
+      "u": "sindresorhus",
+      "format": "post",
+      "rank": "S+",
+      "score": "100/100",
+      "title": "Star Collector",
+      "hero": null,
+      "stats": [
+        "6.7k CONTRIBS/YR",
+        "1M STARS",
+        "86k FOLLOWERS",
+        "1.1k REPOS"
+      ],
+      "heatmapCells": 370,
+      "litCells": 323,
+      "langs": [
+        "JavaScript 75%",
+        "TypeScript 12%",
+        "Swift 8%",
+        "Python 2%"
+      ],
+      "repos": [
+        "awesome",
+        "awesome-nodejs"
+      ],
+      "verdict": null,
+      "rows": [],
+      "notes": [
+        "This account has 1,149 repos — stars are counted from the top 100 starred repos plus recent ones."
+      ],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1080,
+        "h": 1350,
+        "bytes": 434249
+      }
+    },
+    {
+      "kind": "solo",
+      "u": "vercel",
+      "format": "story",
+      "rank": "S+",
+      "score": "99/100",
+      "title": "Open Source Org",
+      "hero": "533,572",
+      "stats": [
+        "534k STARS",
+        "33k FOLLOWERS",
+        "246 REPOS",
+        "86k FORKS"
+      ],
+      "heatmapCells": 0,
+      "litCells": 0,
+      "langs": [
+        "TypeScript 68%",
+        "JavaScript 21%",
+        "Go 2%",
+        "MDX 2%",
+        "Svelte 1%"
+      ],
+      "repos": [
+        "next.js",
+        "hyper",
+        "swr",
+        "turborepo",
+        "ai"
+      ],
+      "verdict": null,
+      "rows": [],
+      "notes": [
+        "Organizations don’t have contribution graphs, so the rank uses repos, stars and followers.",
+        "This account has 246 repos — stars are counted from the top 100 starred repos plus recent ones."
+      ],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1080,
+        "h": 1920,
+        "bytes": 408328
+      }
+    },
+    {
+      "kind": "solo",
+      "u": "octocat",
+      "format": "wide",
+      "rank": "B+",
+      "score": "51/100",
+      "title": "Crowd Favorite",
+      "hero": "0",
+      "stats": [
+        "22k STARS",
+        "26k FOLLOWERS",
+        "8 REPOS",
+        "171k FORKS",
+        "3d LONGEST STREAK",
+        "0d CURRENT STREAK"
+      ],
+      "heatmapCells": 370,
+      "litCells": 0,
+      "langs": [
+        "CSS 65%",
+        "HTML 35%"
+      ],
+      "repos": [
+        "Spoon-Knife"
+      ],
+      "verdict": null,
+      "rows": [],
+      "notes": [],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1600,
+        "h": 900,
+        "bytes": 395726
+      }
+    },
+    {
+      "kind": "solo",
+      "u": "Muhammad-Zaidan",
+      "format": "story",
+      "rank": "C",
+      "score": "20/100",
+      "title": "Repo Factory",
+      "hero": "130",
+      "stats": [
+        "0 STARS",
+        "1 FOLLOWERS",
+        "41 REPOS",
+        "0 FORKS",
+        "3d LONGEST STREAK",
+        "0d CURRENT STREAK"
+      ],
+      "heatmapCells": 370,
+      "litCells": 46,
+      "langs": [
+        "JavaScript 27%",
+        "HTML 22%",
+        "C++ 13%",
+        "Python 9%",
+        "CSS 8%"
+      ],
+      "repos": [
+        "github-flex",
+        "jejak-portfolio-v2",
+        "RCGanteng"
+      ],
+      "verdict": null,
+      "rows": [],
+      "notes": [],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1080,
+        "h": 1920,
+        "bytes": 425093
+      }
+    },
+    {
+      "kind": "battle",
+      "u": "torvalds vs gaearon",
+      "format": "story",
+      "rank": null,
+      "score": null,
+      "title": null,
+      "hero": null,
+      "stats": [],
+      "heatmapCells": 740,
+      "litCells": 480,
+      "langs": [],
+      "repos": [],
+      "verdict": "🏆 @torvalds wins 5–1",
+      "rows": [
+        "93 | RANK SCORE | 93",
+        "3.9k | CONTRIBS/YR | 1k",
+        "270k | STARS | 46k",
+        "335k | FOLLOWERS | 94k",
+        "13 | REPOS | 303",
+        "104d | LONGEST STREAK | 48d",
+        "68k | FORKS | 5.4k"
+      ],
+      "notes": [
+        "This account has 303 repos — stars are counted from the top 100 starred repos plus recent ones."
+      ],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        },
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1080,
+        "h": 1920,
+        "bytes": 627234
+      }
+    },
+    {
+      "kind": "battle",
+      "u": "yyx990803 vs Rich-Harris",
+      "format": "wide",
+      "rank": null,
+      "score": null,
+      "title": null,
+      "hero": null,
+      "stats": [],
+      "heatmapCells": 0,
+      "litCells": 0,
+      "langs": [],
+      "repos": [],
+      "verdict": "🏆 @yyx990803 wins 4–2",
+      "rows": [
+        "99 | RANK SCORE | 99",
+        "5k | CONTRIBS/YR | 3.3k",
+        "15k | STARS | 29k",
+        "112k | FOLLOWERS | 21k",
+        "198 | REPOS | 395",
+        "325d | LONGEST STREAK | 54d",
+        "1.7k | FORKS | 1.4k"
+      ],
+      "notes": [
+        "This account has 198 repos — stars are counted from the top 100 starred repos plus recent ones.",
+        "This account has 395 repos — stars are counted from the top 100 starred repos plus recent ones."
+      ],
+      "error": null,
+      "avatars": [
+        {
+          "inlined": true,
+          "loaded": true
+        },
+        {
+          "inlined": true,
+          "loaded": true
+        }
+      ],
+      "fallbackAvatars": 0,
+      "export": {
+        "w": 1600,
+        "h": 900,
+        "bytes": 456435
+      }
+    },
+    {
+      "kind": "notfound",
+      "error": "User @this-user-should-not-exist-gf-404 nggak ketemu."
+    },
+    {
+      "kind": "mobile",
+      "scrollWidth": 390,
+      "error": null
+    }
+  ],
+  "errors": [],
+  "failures": []
+}
