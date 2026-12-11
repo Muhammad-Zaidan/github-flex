@@ -111,11 +111,12 @@ def circadian_time(rng: random.Random, day: int, np_rng: np.random.Generator) ->
     return START + pd.Timedelta(days=day, hours=int(hour), minutes=rng.randint(0, 59), seconds=rng.randint(0, 59))
 
 
-def gen_real_users(n: int, rng: random.Random, np_rng: np.random.Generator, start_id: int):
+def gen_real_users(n: int, rng: random.Random, np_rng: np.random.Generator, start_id: int,
+                   activist_p: float = 0.12):
     accounts, posts = [], []
     for i in range(n):
         aid = f"a{start_id + i}"
-        activist = rng.random() < 0.12
+        activist = rng.random() < activist_p
         topics = rng.sample(list(TOPICS), k=rng.randint(1, 4))
         if activist and "politik" not in topics:
             topics.append("politik")
@@ -176,7 +177,8 @@ def gen_real_users(n: int, rng: random.Random, np_rng: np.random.Generator, star
     return accounts, posts
 
 
-def gen_buzzers(n: int, rng: random.Random, np_rng: np.random.Generator, start_id: int):
+def gen_buzzers(n: int, rng: random.Random, np_rng: np.random.Generator, start_id: int,
+                stealth_team_p: float = 0.3, stealth_p: float = 0.15):
     accounts, posts = [], []
     made, team_idx = 0, 0
     while made < n:
@@ -191,12 +193,12 @@ def gen_buzzers(n: int, rng: random.Random, np_rng: np.random.Generator, start_i
         slots = [START + pd.Timedelta(days=d, hours=rng.choice([7, 9, 12, 16, 19, 20, 21]), minutes=rng.randint(0, 59))
                  for d in active_days for _ in range(rng.randint(1, 3))]
         # Tim yang lebih "rapi": jeda antar anggota lebih acak & lebih banyak pengisi.
-        stealthy_team = rng.random() < 0.3
+        stealthy_team = rng.random() < stealth_team_p
 
         for k in range(size):
             aid = f"a{start_id + made}"
             bought = rng.random() < 0.3  # akun lama yang dibeli / dialihfungsikan
-            stealth = stealthy_team or rng.random() < 0.15
+            stealth = stealthy_team or rng.random() < stealth_p
             accounts.append({
                 "account_id": aid,
                 "username": make_username(rng, digit_heavy=rng.random() < (0.25 if bought else 0.6)),

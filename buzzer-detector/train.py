@@ -27,6 +27,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from buzzer_detector.features import FEATURE_COLUMNS, build_features
+from buzzer_detector.modeling import train_solo
 
 
 def split(feat: pd.DataFrame, seed: int):
@@ -54,6 +55,8 @@ def main():
     ap.add_argument("--posts", required=True)
     ap.add_argument("--model", default="model.joblib")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--data-kind", choices=["labeled", "synthetic"], default="labeled",
+                    help="tandai apakah data training asli berlabel atau sintetis (ditampilkan di web)")
     args = ap.parse_args()
 
     accounts = pd.read_csv(args.accounts)
@@ -113,6 +116,9 @@ def main():
         "real_median": real.median().to_dict(),
         "real_iqr": (real.quantile(0.75) - real.quantile(0.25)).replace(0, 1e-6).to_dict(),
     }
+    print("\nMelatih model satu-akun (untuk web) ...")
+    bundle["solo"] = train_solo(feat, args.seed)
+    bundle["data_kind"] = args.data_kind
     joblib.dump(bundle, args.model)
     print(f"\nModel tersimpan -> {args.model}")
     print(json.dumps({"model": best_name, "threshold": round(threshold, 3)}))

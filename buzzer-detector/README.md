@@ -4,7 +4,60 @@ Model machine learning untuk membedakan **akun buzzer** (akun yang dipakai berke
 
 > ⚠️ **Alat bantu penyaringan, bukan vonis.** Model menghasilkan probabilitas dan alasan. Selalu tinjau manual sebelum menyebut sebuah akun buzzer: orang sungguhan yang sangat aktif soal politik bisa terlihat mirip.
 
-## Cara kerja
+## Web "Cek Buzzer"
+
+Masukkan username atau link profil **Instagram, TikTok, X, YouTube, atau Threads**. Web mengambil profil dan hingga 200 posting terakhir, lalu menampilkan:
+
+- **Skor buzzer** (1–99%), vonis, dan **tingkat keyakinan** beserta alasannya
+- **Sinyal paling menonjol** dan 19 indikator (umur akun, rasio follower, teks berulang, dominasi hashtag, jeda posting, jam aktif, interaksi, …), masing-masing dibandingkan dengan sebaran pengguna biasa
+- **Grafik kebiasaan**: jam aktif, jeda antar posting, peta hari × jam, aktivitas harian, hashtag terbanyak, teks yang diulang
+- **Teks identik di akun lain** (bukti koordinasi, lewat X API)
+- Mode **Semua platform** (satu username dicek di semua platform sekaligus), tab **Unggah data** (CSV/JSON), dan **akun demo** untuk mencoba tanpa API key
+
+### Menjalankan
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env              # isi API key (lihat PANDUAN_API.md); boleh kosong untuk mode demo
+uvicorn web.app:app --port 8000   # buka http://localhost:8000
+```
+
+Saat pertama dijalankan tanpa `model.joblib`, model dilatih otomatis dari data sintetis (±1 menit).
+
+Dengan Docker:
+
+```bash
+docker build -t cek-buzzer .
+docker run --env-file .env -p 8000:8000 cek-buzzer
+```
+
+Image yang sama bisa dideploy ke Render, Railway, Fly.io, atau VPS mana pun. Variabel `PORT` dibaca otomatis.
+
+### Sumber data
+
+API resmi dicoba duluan; jika belum diisi atau tidak bisa membaca akun tersebut (mis. akun Instagram pribadi), web otomatis beralih ke ScrapeCreators. Lihat **[PANDUAN_API.md](PANDUAN_API.md)** untuk cara mendapatkan setiap key.
+
+Setelah key diisi, cek semuanya sekaligus:
+
+```bash
+python -m buzzer_detector.check            # [OK]/[GAGAL] per sumber
+python -m buzzer_detector.check --save-raw # simpan respons mentah ke debug_raw/ untuk diagnosis
+```
+
+### Data yang berbeda per platform
+
+Tiap platform memberi data yang berbeda (Instagram dan Threads tidak memberi tanggal pembuatan akun; YouTube tidak punya "following"; di Instagram/TikTok hashtag banyak itu wajar). Data yang tidak ada ditandai **tidak tersedia** dan diperlakukan sebagai *tidak diketahui* oleh model, bukan nol. Model satu-akun dilatih dengan sebagian fitur sengaja dihilangkan, jadi tetap berfungsi dalam kondisi ini.
+
+### Pengujian
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Tes mencakup setiap adaptor platform dengan contoh respons API (sukses, akun tidak ada, akun privat, token kedaluwarsa, kuota habis, timeout, bentuk respons scraping yang berbeda-beda), logika fallback antar sumber, penganalisis, dan endpoint web.
+
+## Cara kerja model
 
 Setiap akun diubah menjadi 28 fitur dalam tiga kelompok:
 
@@ -23,7 +76,7 @@ Tiga model dibandingkan (Logistic Regression, Random Forest, Gradient Boosting),
 ```bash
 pip install -r requirements.txt
 python generate_synthetic.py --out data
-python train.py --accounts data/accounts.csv --posts data/posts.csv --model model.joblib
+python train.py --accounts data/accounts.csv --posts data/posts.csv --model model.joblib --data-kind synthetic
 python predict.py --model model.joblib --accounts data/accounts.csv --posts data/posts.csv --out hasil.csv
 ```
 
@@ -103,8 +156,16 @@ Fitur koordinasi dihitung terhadap **semua posting di file yang diberikan**. Has
 ## Struktur
 
 ```
-buzzer_detector/features.py   ekstraksi fitur (profil, perilaku, koordinasi)
-generate_synthetic.py         generator data contoh
-train.py                      training, evaluasi, simpan model
-predict.py                    skor akun baru + alasan
+web/app.py                        server web (FastAPI) + API JSON
+web/static/                       tampilan (HTML/CSS/JS tanpa build step)
+buzzer_detector/sources/          adaptor platform: X, YouTube, Instagram, Threads (API resmi),
+                                  ScrapeCreators (cadangan), demo, unggah file
+buzzer_detector/analyzer.py       analisis satu akun: skor, indikator, statistik grafik
+buzzer_detector/features.py       ekstraksi fitur (profil, perilaku, koordinasi)
+buzzer_detector/modeling.py       pelatihan model "full" (banyak akun) dan "solo" (satu akun)
+buzzer_detector/check.py          cek koneksi API key
+generate_synthetic.py             generator data contoh
+train.py                          training dari data berlabel (+ --data-kind labeled)
+predict.py                        skor banyak akun sekaligus dari CSV
+tests/                            pytest
 ```

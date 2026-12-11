@@ -212,6 +212,13 @@ def _behaviour_features(g: pd.DataFrame) -> dict:
     }
 
 
+BEHAVIOUR_KEYS = [
+    "n_posts", "posts_per_day", "repost_ratio", "hashtags_per_post", "mentions_per_post", "url_ratio",
+    "lexical_diversity", "self_duplicate_ratio", "top_hashtag_share", "interval_cv", "median_interval_min",
+    "burst_ratio", "hour_entropy", "night_ratio", "_avg_likes", "_avg_replies",
+]
+
+
 def _username_features(username: str) -> dict:
     u = str(username)
     digits = sum(c.isdigit() for c in u)
@@ -241,6 +248,8 @@ def build_features(
     behaviour = pd.DataFrame(
         {aid: _behaviour_features(g) for aid, g in p.groupby("account_id")}
     ).T
+    # Pastikan kolom ada walaupun tidak ada posting sama sekali.
+    behaviour = behaviour.reindex(columns=BEHAVIOUR_KEYS)
     coord = _coordination_features(p)
 
     feat = pd.DataFrame(index=acc.index)
