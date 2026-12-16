@@ -1,4 +1,4 @@
-# Mockup Studio
+# CupOfMockup
 
 Turn plain website screenshots into polished **mockup images** and **showcase videos** — for articles, portfolios and social media. Free, open source (MIT), and everything runs **in your browser**: your screenshots are never uploaded, and no AI is involved.
 

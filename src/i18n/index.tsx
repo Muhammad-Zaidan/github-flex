@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 export type Lang = 'en' | 'id';
 
 const en = {
-  'app.name': 'Mockup Studio',
+  'app.name': 'CupOfMockup',
   'app.tagline': 'Turn plain screenshots into polished mockups and showcase videos — free, open source, 100% in your browser.',
   'tab.mockup': 'Mockups',
   'tab.video': 'Video',
@@ -90,7 +90,7 @@ const en = {
 };
 
 const id: typeof en = {
-  'app.name': 'Mockup Studio',
+  'app.name': 'CupOfMockup',
   'app.tagline': 'Ubah screenshot biasa jadi mockup dan video showcase yang rapi — gratis, open source, 100% di browser Anda.',
   'tab.mockup': 'Mockup',
   'tab.video': 'Video',
